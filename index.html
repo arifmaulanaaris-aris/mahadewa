@@ -2,10 +2,9 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login - Executive Dashboard mahadewa.id</title>
   
-  <!-- Font Plus Jakarta Sans & FontAwesome (Mengikuti siplah.html) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -26,7 +25,6 @@
       flex-direction: column;
     }
 
-    /* Top Header Merah (Seragam dengan siplah.html) */
     .top-header {
       background: #991b1b;
       color: white;
@@ -36,26 +34,13 @@
       align-items: center;
       box-shadow: 0 2px 10px rgba(0,0,0,0.15);
     }
-    .brand-head {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .brand-name-head {
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-    }
+    .brand-head { display: flex; align-items: center; gap: 10px; }
+    .brand-name-head { font-size: 16px; font-weight: 800; letter-spacing: 0.5px; }
     .badge-cab-head {
-      background: #ffffff;
-      color: #991b1b;
-      padding: 3px 10px;
-      border-radius: 20px;
-      font-size: 11px;
-      font-weight: 700;
+      background: #ffffff; color: #991b1b; padding: 3px 10px;
+      border-radius: 20px; font-size: 11px; font-weight: 700;
     }
 
-    /* Wrapper Tengah untuk Login Card */
     .login-wrapper {
       flex: 1;
       display: flex;
@@ -71,121 +56,50 @@
       padding: 32px 26px;
       border-radius: 14px;
       border: 1px solid #e2e8f0;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
       text-align: center;
     }
     .login-icon-circle {
-      width: 52px;
-      height: 52px;
-      background: #fef2f2;
-      color: #991b1b;
-      border-radius: 14px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      margin-bottom: 14px;
+      width: 52px; height: 52px; background: #fef2f2; color: #991b1b;
+      border-radius: 14px; display: inline-flex; align-items: center;
+      justify-content: center; font-size: 22px; margin-bottom: 14px;
       border: 1px solid #fecaca;
     }
-    .brand-title {
-      font-size: 22px;
-      font-weight: 800;
-      color: #0f172a;
-      line-height: 1.2;
-      letter-spacing: -0.3px;
-    }
-    .brand-sub {
-      font-size: 12px;
-      font-weight: 600;
-      color: #64748b;
-      margin-top: 4px;
-      margin-bottom: 24px;
-      display: block;
-    }
-    .form-group {
-      margin-bottom: 16px;
-      text-align: left;
-    }
-    .form-label {
-      display: block;
-      font-size: 11px;
-      font-weight: 800;
-      color: #64748b;
-      margin-bottom: 6px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-    .input-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-    .input-wrap i {
-      position: absolute;
-      left: 14px;
-      color: #94a3b8;
-      font-size: 13px;
-    }
+    .brand-title { font-size: 22px; font-weight: 800; color: #0f172a; line-height: 1.2; }
+    .brand-sub { font-size: 12px; font-weight: 600; color: #64748b; margin-top: 4px; margin-bottom: 24px; display: block; }
+    
+    .form-group { margin-bottom: 16px; text-align: left; }
+    .form-label { display: block; font-size: 11px; font-weight: 800; color: #64748b; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .input-wrap { position: relative; display: flex; align-items: center; }
+    .input-wrap i { position: absolute; left: 14px; color: #94a3b8; font-size: 13px; }
     .form-control {
-      width: 100%;
-      padding: 11px 14px 11px 38px;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      color: #1e293b;
-      background-color: #f8fafc;
-      outline: none;
-      transition: all 0.2s;
+      width: 100%; padding: 12px 14px 12px 38px; border: 1px solid #cbd5e1;
+      border-radius: 10px; font-size: 14px; font-weight: 600; color: #1e293b;
+      background-color: #f8fafc; outline: none; transition: all 0.2s;
     }
     .form-control:focus {
-      background-color: #ffffff;
-      border-color: #991b1b;
+      background-color: #ffffff; border-color: #991b1b;
       box-shadow: 0 0 0 3px rgba(153, 27, 27, 0.12);
     }
     .btn-login {
-      background: #991b1b;
-      color: white;
-      border: none;
-      padding: 12px 16px;
-      font-size: 13px;
-      font-weight: 700;
-      border-radius: 10px;
-      cursor: pointer;
-      width: 100%;
-      margin-top: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      box-shadow: 0 2px 8px rgba(153, 27, 27, 0.25);
+      background: #991b1b; color: white; border: none; padding: 13px 16px;
+      font-size: 14px; font-weight: 700; border-radius: 10px; cursor: pointer;
+      width: 100%; margin-top: 8px; display: flex; align-items: center;
+      justify-content: center; gap: 8px; box-shadow: 0 2px 8px rgba(153, 27, 27, 0.25);
       transition: all 0.2s;
     }
-    .btn-login:hover {
-      background: #7f1d1d;
-    }
-    .btn-login:disabled {
-      background: #94a3b8;
-      box-shadow: none;
-      cursor: not-allowed;
-    }
+    .btn-login:hover { background: #7f1d1d; }
+    .btn-login:disabled { background: #94a3b8; box-shadow: none; cursor: not-allowed; }
+    
     .error-msg {
-      background: #fef2f2;
-      color: #991b1b;
-      border: 1px solid #fecaca;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 16px;
-      display: none;
-      text-align: left;
+      background: #fef2f2; color: #991b1b; border: 1px solid #fecaca;
+      padding: 10px 12px; border-radius: 10px; font-size: 12px; font-weight: 700;
+      margin-bottom: 16px; display: none; text-align: left;
     }
   </style>
 </head>
 <body>
 
-  <!-- Top Header Merah -->
   <div class="top-header">
     <div class="brand-head">
       <span class="brand-name-head">MAHADEWA.ID</span>
@@ -193,7 +107,6 @@
     </div>
   </div>
 
-  <!-- Login Form Container -->
   <div class="login-wrapper">
     <div class="login-card">
       <div class="login-icon-circle">
@@ -204,7 +117,7 @@
 
       <div id="errorAlert" class="error-msg"></div>
 
-      <form onsubmit="handleLogin(event)">
+      <form onsubmit="handleLoginSubmit(event)">
         <div class="form-group">
           <label class="form-label">Username</label>
           <div class="input-wrap">
@@ -228,37 +141,20 @@
 
   <script src="auth.js"></script>
   <script>
-    // Helper untuk menentukan target halaman sesuai hak akses
-    function getRedirectTarget(user) {
-      if (!user) return "absensi.html";
-      const role = (user.role || "").toUpperCase();
-      const akses = user.akses || {};
-
-      if (role === "ADMIN") return "absensi.html";
-
-      const hasAccess = (val) => {
-        if (typeof val === "boolean") return val;
-        if (typeof val === "string") return val.trim().toUpperCase() === "YA" || val.trim().toUpperCase() === "TRUE";
-        return false;
-      };
-
-      // Prioritas redirect: Absensi -> Kebersihan -> Penjualan -> Keuangan -> SIPLah
-      if (hasAccess(akses.kebersihan)) return "kebersihan.html";
-      if (hasAccess(akses.penjualan)) return "penjualan.html";
-      if (hasAccess(akses.keuanganMtk) || hasAccess(akses.keuanganService)) return "keuangan.html";
-      if (hasAccess(akses.siplah)) return "siplah.html";
-
-      return "absensi.html"; // Default aman untuk seluruh staf
+    if (typeof SCRIPT_URL === 'undefined') {
+      window.SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzU0F715356lw2g1_5X8RW9so1GSE3QVNzO4CTrgl366pHXAd_5umSI-IYOPsTgdgIkvw/exec";
+    }
+    if (typeof getFirstAllowedPage === 'undefined') {
+      window.getFirstAllowedPage = function() { return "absensi.html"; };
     }
 
-    // Mencegah looping: Jika user sudah punya sesi valid, langsung arahkan ke halaman sesuai akses
     window.addEventListener("DOMContentLoaded", () => {
       const session = localStorage.getItem("mahadewa_user");
       if (session) {
         try {
           const user = JSON.parse(session);
           if (user && user.username) {
-            window.location.href = getRedirectTarget(user);
+            window.location.href = getFirstAllowedPage(user);
           }
         } catch (e) {
           localStorage.removeItem("mahadewa_user");
@@ -273,11 +169,10 @@
     }
 
     function hideError() {
-      const errBox = document.getElementById("errorAlert");
-      errBox.style.display = "none";
+      document.getElementById("errorAlert").style.display = "none";
     }
 
-    function handleLogin(e) {
+    function handleLoginSubmit(e) {
       e.preventDefault();
       hideError();
 
@@ -293,7 +188,6 @@
       btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Memverifikasi...`;
       btn.disabled = true;
 
-      // Panggil API Backend Apps Script dengan JSONP callback
       const callbackName = "onLoginResult_" + Math.floor(Math.random() * 100000);
       window[callbackName] = function(res) {
         delete window[callbackName];
@@ -303,9 +197,8 @@
         btn.disabled = false;
 
         if (res && res.success) {
-          // Simpan data user lengkap dari Apps Script (termasuk devisi dan objek akses)
           localStorage.setItem("mahadewa_user", JSON.stringify(res.user));
-          window.location.href = getRedirectTarget(res.user);
+          window.location.href = getFirstAllowedPage(res.user);
         } else {
           showError(res ? res.message : "Username atau Password salah!");
         }
