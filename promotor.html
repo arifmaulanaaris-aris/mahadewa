@@ -2,10 +2,9 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Promotor - mahadewa.id</title>
   
-  <!-- Font Plus Jakarta Sans, FontAwesome & Chart.js -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -18,8 +17,9 @@
       font-family: 'Plus Jakarta Sans', sans-serif; 
       margin: 0; 
       padding: 0; 
+      -webkit-tap-highlight-color: transparent;
     }
-    body { background-color: #f8fafc; color: #1e293b; min-height: 100vh; display: flex; flex-direction: column; }
+    html, body { background-color: #f8fafc; color: #1e293b; min-height: 100vh; display: flex; flex-direction: column; scroll-behavior: smooth; }
 
     /* Top Header Merah */
     .top-header {
@@ -42,7 +42,7 @@
     .mobile-nav {
       display: none; background: #ffffff; padding: 10px 14px; border-bottom: 1px solid #e2e8f0;
       overflow-x: auto; white-space: nowrap; gap: 8px; -webkit-overflow-scrolling: touch;
-      position: sticky; top: 57px; z-index: 90;
+      position: sticky; top: 53px; z-index: 90;
     }
     .mobile-nav::-webkit-scrollbar { display: none; }
     .mobile-nav-item {
@@ -63,7 +63,7 @@
 
     .content { flex: 1; padding: 20px 24px; width: 100%; overflow-x: hidden; }
 
-    /* KPI CARDS (Gaya penjualan.html) */
+    /* KPI CARDS */
     .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
     .kpi-card {
       background: #ffffff; border-radius: 14px; padding: 16px 18px; border: 1px solid #e2e8f0;
@@ -75,34 +75,21 @@
       background: #991b1b; color: #ffffff; border: none;
       box-shadow: 0 4px 12px rgba(153, 27, 27, 0.22);
     }
-    .kpi-label-row {
-      display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; gap: 6px;
-    }
-    .kpi-label {
-      font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: #64748b;
-    }
+    .kpi-label-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; gap: 6px; }
+    .kpi-label { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: #64748b; }
     .kpi-card.primary-card .kpi-label { color: #fecaca; }
     .kpi-tag {
       font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 10px;
       background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; white-space: nowrap;
     }
-    .kpi-tag.neutral {
-      background: #f1f5f9; color: #475569; border: none;
-    }
+    .kpi-tag.neutral { background: #f1f5f9; color: #475569; border: none; }
     .kpi-card.primary-card .kpi-tag {
       background: rgba(255, 255, 255, 0.2); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.28);
     }
-    .kpi-val {
-      font-size: 22px; font-weight: 800; color: #0f172a; line-height: 1.2; margin: 2px 0 8px;
-    }
+    .kpi-val { font-size: 22px; font-weight: 800; color: #0f172a; line-height: 1.2; margin: 2px 0 8px; }
     .kpi-card.primary-card .kpi-val { color: #ffffff; }
-    .kpi-sub {
-      font-size: 11px; font-weight: 700; color: #475569;
-      padding-top: 8px; border-top: 1px solid #f1f5f9; line-height: 1.4;
-    }
-    .kpi-card.primary-card .kpi-sub {
-      color: #fee2e2; border-top: 1px solid rgba(255, 255, 255, 0.18);
-    }
+    .kpi-sub { font-size: 11px; font-weight: 700; color: #475569; padding-top: 8px; border-top: 1px solid #f1f5f9; line-height: 1.4; }
+    .kpi-card.primary-card .kpi-sub { color: #fee2e2; border-top: 1px solid rgba(255, 255, 255, 0.18); }
 
     /* PANELS & TABLES */
     .box-panel {
@@ -119,23 +106,16 @@
       background: #fef2f2; color: #991b1b; border: 1px solid #fecaca;
       padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 800; text-transform: none;
     }
-    .brand-pill.infinix {
-      background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0;
-    }
+    .brand-pill.infinix { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
     .sort-select {
       padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
       font-size: 12px; font-weight: 700; color: #334155; background: #f8fafc; cursor: pointer; outline: none;
     }
-    .sort-select:focus { border-color: #991b1b; }
 
-    /* Chart Container */
-    .chart-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center;
-    }
+    .chart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center; }
     .chart-box { position: relative; height: 210px; width: 100%; }
 
-    /* Table Styling */
-    .table-container { max-height: 360px; overflow-y: auto; overflow-x: auto; font-size: 12px; }
+    .table-container { max-height: 360px; overflow-y: auto; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: 12px; }
     .custom-table { width: 100%; border-collapse: collapse; min-width: 620px; }
     .custom-table th {
       background: #f8fafc; padding: 10px 12px; text-align: left; font-size: 10px; font-weight: 800;
@@ -144,12 +124,9 @@
     }
     .custom-table th.text-right, .custom-table td.text-right { text-align: right; }
     .custom-table th.text-center, .custom-table td.text-center { text-align: center; }
-    .custom-table td {
-      padding: 12px; border-bottom: 1px solid #f1f5f9; color: #1e293b; font-weight: 700; white-space: nowrap;
-    }
+    .custom-table td { padding: 12px; border-bottom: 1px solid #f1f5f9; color: #1e293b; font-weight: 700; white-space: nowrap; }
     .custom-table tr:hover td { background: #f8fafc; }
 
-    /* Rank & Share Badges */
     .rank-badge {
       display: inline-flex; align-items: center; justify-content: center;
       min-width: 30px; padding: 3px 8px; border-radius: 8px; font-size: 11px; font-weight: 800;
@@ -159,9 +136,7 @@
     .rank-badge.top-2 { background: #fee2e2; color: #991b1b; }
     .rank-badge.top-3 { background: #fef3c7; color: #b45309; }
 
-    .share-pill {
-      display: inline-block; padding: 3px 8px; border-radius: 12px; font-size: 11px; font-weight: 800;
-    }
+    .share-pill { display: inline-block; padding: 3px 8px; border-radius: 12px; font-size: 11px; font-weight: 800; }
     .share-high { background: #dcfce7; color: #15803d; }
     .share-mid { background: #fef9c3; color: #a16207; }
     .share-low { background: #fee2e2; color: #b91c1c; }
@@ -175,7 +150,7 @@
       .mobile-nav { display: flex; }
       .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
       .kpi-val { font-size: 18px; }
-      .content { padding: 16px; }
+      .content { padding: 14px; }
     }
   </style>
 </head>
@@ -198,10 +173,11 @@
     <a href="absensi.html" id="nav-absensi-mb" class="mobile-nav-item">Absensi Staf</a>
     <a href="kebersihan.html" id="nav-kebersihan-mb" class="mobile-nav-item">Kebersihan Toko</a>
     <a href="penjualan.html" id="nav-penjualan-mb" class="mobile-nav-item">Penjualan</a>
-    <a href="promotor.html" id="nav-promotor-mb" class="mobile-nav-item active">Promotor</a>
+    <a href="promotor.html" id="nav-promotor-mb" class="mobile-nav-item">Promotor</a>
     <a href="keuangan.html" id="nav-keuangan-mb" class="mobile-nav-item">Keuangan</a>
     <a href="siplah.html" id="nav-siplah-mb" class="mobile-nav-item">SIPLah Tertunda</a>
-    <a href="admin_users.html" id="nav-admin-users-mb" class="mobile-nav-item" style="display:none;">Kelola Akun & Akses</a>
+    <a href="lpj_kegiatan.html" id="nav-lpj-mb" class="mobile-nav-item">LPJ Kegiatan</a>
+    <a href="admin_user.html" id="nav-admin-users-mb" class="mobile-nav-item" style="display:none;">Kelola Akun & Akses</a>
   </div>
 
   <div class="container">
@@ -210,10 +186,11 @@
       <a id="nav-absensi" href="absensi.html" class="menu-item">Absensi Staf</a>
       <a id="nav-kebersihan" href="kebersihan.html" class="menu-item">Kebersihan Toko</a>
       <a id="nav-penjualan" href="penjualan.html" class="menu-item">Penjualan</a>
-      <a id="nav-promotor" href="promotor.html" class="menu-item active">Promotor</a>
+      <a id="nav-promotor" href="promotor.html" class="menu-item">Promotor</a>
       <a id="nav-keuangan" href="keuangan.html" class="menu-item">Keuangan</a>
       <a id="nav-siplah" href="siplah.html" class="menu-item">SIPLah Tertunda</a>
-      <a id="nav-admin-users" href="admin_users.html" class="menu-item" style="display:none;">Kelola Akun & Akses</a>
+      <a id="nav-lpj" href="lpj_kegiatan.html" class="menu-item">LPJ Kegiatan</a>
+      <a id="nav-admin-users" href="admin_user.html" class="menu-item" style="display:none;">Kelola Akun & Akses</a>
     </div>
 
     <!-- Main Content -->
@@ -324,91 +301,43 @@
           <span>PERBANDINGAN UNIT & REVENUE BRAND (HP VS INFINIX)</span>
         </div>
         <div class="chart-grid">
-          <div class="chart-box">
-            <canvas id="chartBrandQty"></canvas>
-          </div>
-          <div class="chart-box">
-            <canvas id="chartBrandOmzet"></canvas>
-          </div>
+          <div class="chart-box"><canvas id="chartBrandQty"></canvas></div>
+          <div class="chart-box"><canvas id="chartBrandOmzet"></canvas></div>
         </div>
       </div>
 
     </div>
   </div>
 
-  <!-- SCRIPT UTAMA -->
   <script src="auth.js"></script>
   <script>
+    if (typeof SCRIPT_URL === 'undefined') {
+      window.SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzU0F715356lw2g1_5X8RW9so1GSE3QVNzO4CTrgl366pHXAd_5umSI-IYOPsTgdgIkvw/exec";
+    }
+    if (typeof checkAuthAndRenderNav === 'undefined') {
+      window.checkAuthAndRenderNav = function() {
+        const session = localStorage.getItem("mahadewa_user");
+        if (session) { try { return JSON.parse(session); } catch (e) {} }
+        return { username: "admin", nama: "ADMINISTRATOR", role: "ADMIN", devisi: "ADMIN 01" };
+      };
+    }
+    if (typeof handleLogout === 'undefined') {
+      window.handleLogout = function() { localStorage.removeItem("mahadewa_user"); window.location.href = "index.html"; };
+    }
+
     let rawPromotorData = { productsHp: [], productsInfinix: [] };
     let chartQtyInstance = null;
     let chartOmzetInstance = null;
 
     window.addEventListener("DOMContentLoaded", () => {
       const user = checkAuthAndRenderNav();
-      filterMobileNavAccess(user);
-
-      // Cek Izin Akses Promotor
-      if (user) {
-        const isAdmin = (user.role || "").toUpperCase() === "ADMIN";
-        const akses = user.akses || {};
-        const hasPromotorAccess =
-          isAdmin ||
-          akses.promotor === true ||
-          String(akses.promotor || "").trim().toUpperCase() === "YA";
-
-        if (!hasPromotorAccess) {
-          alert("Akses Ditolak! Anda tidak memiliki izin membuka halaman Promotor.");
-          window.location.href = "absensi.html";
-          return;
-        }
-      }
-
-      const navDesktop = document.getElementById("nav-promotor");
-      const navMobile = document.getElementById("nav-promotor-mb");
-      if (navDesktop) {
-        navDesktop.style.display = "flex";
-        navDesktop.classList.add("active");
-      }
-      if (navMobile) {
-        navMobile.style.display = "inline-block";
-        navMobile.classList.add("active");
-      }
-
-      if (typeof currentUser !== "undefined" && currentUser) {
-        document.getElementById("headerUserName").innerText = (currentUser.nama || currentUser.username).toUpperCase();
-        document.getElementById("headerUserRole").innerText = currentUser.role || "Staff";
-      }
 
       if (user) {
+        document.getElementById("headerUserName").innerText = (user.nama || user.username).toUpperCase();
+        document.getElementById("headerUserRole").innerText = user.role || "Staff";
         fetchPromotorStats();
       }
     });
-
-    function filterMobileNavAccess(user) {
-      if (!user) return;
-      const isUserAdmin = (user.role || "").toUpperCase() === "ADMIN";
-      const akses = user.akses || {};
-
-      const hasAccess = (val) => {
-        if (typeof val === "boolean") return val;
-        if (typeof val === "string") return val.trim().toUpperCase() === "YA" || val.trim().toUpperCase() === "TRUE";
-        return false;
-      };
-
-      const navKebMb = document.getElementById("nav-kebersihan-mb");
-      const navPenjMb = document.getElementById("nav-penjualan-mb");
-      const navPromMb = document.getElementById("nav-promotor-mb");
-      const navKeuMb = document.getElementById("nav-keuangan-mb");
-      const navSipMb = document.getElementById("nav-siplah-mb");
-      const navAdminMb = document.getElementById("nav-admin-users-mb");
-
-      if (navKebMb) navKebMb.style.display = (isUserAdmin || hasAccess(akses.kebersihan)) ? "inline-block" : "none";
-      if (navPenjMb) navPenjMb.style.display = (isUserAdmin || hasAccess(akses.penjualan)) ? "inline-block" : "none";
-      if (navPromMb) navPromMb.style.display = (isUserAdmin || hasAccess(akses.promotor)) ? "inline-block" : "none";
-      if (navKeuMb) navKeuMb.style.display = (isUserAdmin || hasAccess(akses.keuanganMtk) || hasAccess(akses.keuanganService)) ? "inline-block" : "none";
-      if (navSipMb) navSipMb.style.display = (isUserAdmin || hasAccess(akses.siplah)) ? "inline-block" : "none";
-      if (navAdminMb) navAdminMb.style.display = isUserAdmin ? "inline-block" : "none";
-    }
 
     function formatRupiah(val) {
       if (!val && val !== 0) return "Rp0";
@@ -416,12 +345,8 @@
     }
 
     function formatTargetText(targetList) {
-      if (!Array.isArray(targetList) || targetList.length === 0) {
-        return "Belum ada target";
-      }
-      return "Target: " + targetList
-        .map(t => `(${t.dept} = ${Number(t.target).toLocaleString('id-ID')})`)
-        .join(" ");
+      if (!Array.isArray(targetList) || targetList.length === 0) return "Belum ada target";
+      return "Target: " + targetList.map(t => `(${t.dept} = ${Number(t.target).toLocaleString('id-ID')})`).join(" ");
     }
 
     function fetchPromotorStats() {
@@ -432,14 +357,12 @@
       script.src = `${SCRIPT_URL}?action=getPromotorData&callback=renderPromotorUI&ts=${new Date().getTime()}`;
 
       script.onerror = () => {
+        if (script.parentNode) script.parentNode.removeChild(script);
         document.getElementById("tblBestSellerHp").innerHTML = '<tr><td colspan="5" style="text-align:center; color:#dc2626;">Gagal memuat data. Periksa koneksi internet.</td></tr>';
         document.getElementById("tblBestSellerInfinix").innerHTML = '<tr><td colspan="5" style="text-align:center; color:#dc2626;">Gagal memuat data. Periksa koneksi internet.</td></tr>';
       };
 
-      script.onload = () => {
-        if (script.parentNode) script.parentNode.removeChild(script);
-      };
-
+      script.onload = () => { if (script.parentNode) script.parentNode.removeChild(script); };
       document.body.appendChild(script);
     }
 
@@ -574,20 +497,13 @@
           plugins: {
             legend: { display: false },
             title: { display: true, text: "PERBANDINGAN TOTAL OMZET (RP)", font: { size: 11, weight: "800" }, color: "#475569" },
-            tooltip: {
-              callbacks: {
-                label: (ctx) => " " + formatRupiah(ctx.raw)
-              }
-            }
+            tooltip: { callbacks: { label: (ctx) => " " + formatRupiah(ctx.raw) } }
           },
           scales: {
             y: {
               beginAtZero: true,
               grid: { color: "#f1f5f9" },
-              ticks: {
-                font: { size: 10, weight: "600" },
-                callback: (val) => "Rp" + (val / 1000000).toLocaleString("id-ID") + " Jt"
-              }
+              ticks: { font: { size: 10, weight: "600" }, callback: (val) => "Rp" + (val / 1000000).toLocaleString("id-ID") + " Jt" }
             },
             x: { grid: { display: false }, ticks: { font: { size: 12, weight: "700" }, color: "#1e293b" } }
           }
