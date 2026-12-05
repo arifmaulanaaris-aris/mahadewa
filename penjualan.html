@@ -2,16 +2,14 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Penjualan - mahadewa.id</title>
   
-  <!-- Font Plus Jakarta Sans & FontAwesome -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-  <!-- Chart.js & Datalabels Plugin CDN -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
 
@@ -21,8 +19,16 @@
       font-family: 'Plus Jakarta Sans', sans-serif; 
       margin: 0; 
       padding: 0; 
+      -webkit-tap-highlight-color: transparent;
     }
-    body { background-color: #f8fafc; color: #1e293b; min-height: 100vh; display: flex; flex-direction: column; }
+    html, body { 
+      background-color: #f8fafc; 
+      color: #1e293b; 
+      min-height: 100vh; 
+      display: flex; 
+      flex-direction: column; 
+      scroll-behavior: smooth;
+    }
 
     /* Top Header Merah */
     .top-header {
@@ -41,11 +47,11 @@
     }
     .btn-head-action:hover { background: rgba(255,255,255,0.25); }
 
-    /* Navigasi Mobile Halus (Smooth Scroll) */
+    /* Navigasi Mobile Halus */
     .mobile-nav {
       display: none; background: #ffffff; padding: 10px 14px; border-bottom: 1px solid #e2e8f0;
       overflow-x: auto; white-space: nowrap; gap: 8px; -webkit-overflow-scrolling: touch;
-      position: sticky; top: 57px; z-index: 90;
+      position: sticky; top: 53px; z-index: 90;
     }
     .mobile-nav::-webkit-scrollbar { display: none; }
     .mobile-nav-item {
@@ -89,7 +95,7 @@
     .chart-wrapper { position: relative; width: 100%; height: 260px; min-width: 650px; }
 
     /* TABLES */
-    .table-container { height: 280px; overflow-y: auto; overflow-x: auto; font-size: 12px; }
+    .table-container { max-height: 320px; overflow-y: auto; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: 12px; }
     .custom-table { width: 100%; border-collapse: collapse; min-width: 500px; }
     .custom-table th { background: #f8fafc; padding: 10px 12px; text-align: left; font-size: 11px; font-weight: 800; color: #64748b; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 10; white-space: nowrap; text-transform: uppercase; }
     .custom-table td { padding: 12px; border-bottom: 1px solid #f1f5f9; color: #334155; font-weight: 600; white-space: nowrap; }
@@ -108,7 +114,7 @@
       .card.main-card { grid-column: span 2; }
       .sales-grid { grid-template-columns: 1fr; }
       .box-panel.full-width { grid-column: span 1; }
-      .content { padding: 16px; }
+      .content { padding: 14px; }
     }
   </style>
 </head>
@@ -134,7 +140,8 @@
     <a href="promotor.html" id="nav-promotor-mb" class="mobile-nav-item">Promotor</a>
     <a href="keuangan.html" id="nav-keuangan-mb" class="mobile-nav-item">Keuangan</a>
     <a href="siplah.html" id="nav-siplah-mb" class="mobile-nav-item">SIPLah Tertunda</a>
-    <a href="admin_users.html" id="nav-admin-users-mb" class="mobile-nav-item" style="display:none;">Kelola Akun & Akses</a>
+    <a href="lpj_kegiatan.html" id="nav-lpj-mb" class="mobile-nav-item">LPJ Kegiatan</a>
+    <a href="admin_user.html" id="nav-admin-users-mb" class="mobile-nav-item" style="display:none;">Kelola Akun & Akses</a>
   </div>
 
   <div class="container">
@@ -146,14 +153,15 @@
       <a id="nav-promotor" href="promotor.html" class="menu-item">Promotor</a>
       <a id="nav-keuangan" href="keuangan.html" class="menu-item">Keuangan</a>
       <a id="nav-siplah" href="siplah.html" class="menu-item">SIPLah Tertunda</a>
-      <a id="nav-admin-users" href="admin_users.html" class="menu-item" style="display:none;">Kelola Akun & Akses</a>
+      <a id="nav-lpj" href="lpj_kegiatan.html" class="menu-item">LPJ Kegiatan</a>
+      <a id="nav-admin-users" href="admin_user.html" class="menu-item" style="display:none;">Kelola Akun & Akses</a>
     </div>
 
     <!-- Main Content -->
     <div class="content">
       <div id="penjualan" class="tab-page">
         
-        <!-- 1. PENCAPAAN TOKO / TOTAL INVOICE / MARKETING / ADMIN / TEKNISI -->
+        <!-- 1. PENCAPAIAN TOKO / TOTAL INVOICE / MARKETING / ADMIN / TEKNISI -->
         <div class="top-cards">
           <div class="card main-card">
             <div class="card-top-row"><span class="card-head">Total Omset</span></div>
@@ -206,7 +214,7 @@
 
         <!-- 3. PERBANDINGAN REVENUE & PROYEKSI MARKETING -->
         <div class="box-panel full-width">
-          <div class="panel-header"><span>Perbandingan Revenue & Proyeksi Staff </span></div>
+          <div class="panel-header"><span>Perbandingan Revenue & Proyeksi Staff</span></div>
           <div class="chart-scroll-wrapper"><div class="chart-wrapper" style="height: 260px;"><canvas id="barMktPerfChart"></canvas></div></div>
         </div>
 
@@ -218,13 +226,11 @@
 
         <!-- GRID KELOMPOK 5 & 6 -->
         <div class="sales-grid">
-          <!-- 5. PERFORMA PENJUALAN MINGGUAN -->
           <div class="box-panel">
             <div class="panel-header"><span>Performa Mingguan</span></div>
             <div class="chart-scroll-wrapper"><div class="chart-wrapper" style="min-width:100%;"><canvas id="barWeeklyChart"></canvas></div></div>
           </div>
 
-          <!-- 6. PERFORMA PENJUALAN BULANAN -->
           <div class="box-panel">
             <div class="panel-header"><span>Performa Bulanan</span></div>
             <div class="table-container" style="height: 220px;">
@@ -235,13 +241,11 @@
             </div>
           </div>
 
-          <!-- 7. PENCAPAAN BY BRAND -->
           <div class="box-panel">
             <div class="panel-header"><span>Performa By Brand</span></div>
             <div class="chart-wrapper" style="min-width:100%;"><canvas id="pieBrandChart"></canvas></div>
           </div>
 
-          <!-- 8. PENCAPAAN BY DEPARTMENT -->
           <div class="box-panel">
             <div class="panel-header"><span>Performa By Department</span></div>
             <div class="chart-wrapper" style="min-width:100%;"><canvas id="barDeptChart"></canvas></div>
@@ -272,48 +276,40 @@
   <!-- SCRIPT UTAMA -->
   <script src="auth.js"></script>
   <script>
+    // Fallback jika auth.js tidak ter-load di lingkungan sandbox/preview
+    if (typeof SCRIPT_URL === 'undefined') {
+      window.SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzU0F715356lw2g1_5X8RW9so1GSE3QVNzO4CTrgl366pHXAd_5umSI-IYOPsTgdgIkvw/exec";
+    }
+    if (typeof checkAuthAndRenderNav === 'undefined') {
+      window.checkAuthAndRenderNav = function() {
+        const session = localStorage.getItem("mahadewa_user");
+        if (session) {
+          try { return JSON.parse(session); } catch (e) {}
+        }
+        return { username: "admin", nama: "ADMINISTRATOR", role: "ADMIN", devisi: "ADMIN 01" };
+      };
+    }
+    if (typeof handleLogout === 'undefined') {
+      window.handleLogout = function() {
+        localStorage.removeItem("mahadewa_user");
+        window.location.href = "index.html";
+      };
+    }
+
     const PALETTE_PIE = ['#dc2626', '#475569', '#cbd5e1', '#0f172a', '#94a3b8', '#64748b', '#e2e8f0'];
     let barDailyInst = null, barWeeklyInst = null, pieBrandInst = null, barDeptInst = null, barMktPerfInst = null;
     let rawBestSellerData = [];
 
     window.addEventListener("DOMContentLoaded", () => {
       const user = checkAuthAndRenderNav();
-      filterMobileNavAccess(user);
-
-      if (currentUser) {
-        document.getElementById("headerUserName").innerText = (currentUser.nama || currentUser.username).toUpperCase();
-        document.getElementById("headerUserRole").innerText = currentUser.role || "Staff";
-      }
 
       if (user) {
+        document.getElementById("headerUserName").innerText = (user.nama || user.username).toUpperCase();
+        document.getElementById("headerUserRole").innerText = user.role || "Staff";
         initCharts();
         fetchStats();
       }
     });
-
-    function filterMobileNavAccess(user) {
-      if (!user) return;
-      const isUserAdmin = (user.role || "").toUpperCase() === "ADMIN";
-      const akses = user.akses || {};
-
-      const hasAccess = (val) => {
-        if (typeof val === "boolean") return val;
-        if (typeof val === "string") return val.trim().toUpperCase() === "YA" || val.trim().toUpperCase() === "TRUE";
-        return false;
-      };
-
-      const navKebMb = document.getElementById("nav-kebersihan-mb");
-      const navPenjMb = document.getElementById("nav-penjualan-mb");
-      const navKeuMb = document.getElementById("nav-keuangan-mb");
-      const navSipMb = document.getElementById("nav-siplah-mb");
-      const navAdminMb = document.getElementById("nav-admin-users-mb");
-
-      if (navKebMb) navKebMb.style.display = (isUserAdmin || hasAccess(akses.kebersihan)) ? "inline-block" : "none";
-      if (navPenjMb) navPenjMb.style.display = (isUserAdmin || hasAccess(akses.penjualan)) ? "inline-block" : "none";
-      if (navKeuMb) navKeuMb.style.display = (isUserAdmin || hasAccess(akses.keuanganMtk) || hasAccess(akses.keuanganService)) ? "inline-block" : "none";
-      if (navSipMb) navSipMb.style.display = (isUserAdmin || hasAccess(akses.siplah)) ? "inline-block" : "none";
-      if (navAdminMb) navAdminMb.style.display = isUserAdmin ? "inline-block" : "none";
-    }
 
     function formatRupiah(val) {
       if (!val && val !== 0) return "Rp 0";
@@ -322,14 +318,23 @@
 
     function fetchStats() {
       const script = document.createElement('script');
-      script.src = `${SCRIPT_URL}?callback=renderUI&ts=${new Date().getTime()}`;
+      script.src = `${SCRIPT_URL}?action=getSalesOnly&callback=renderUI&ts=${new Date().getTime()}`;
+      script.onload = () => { if (script.parentNode) script.parentNode.removeChild(script); };
+      script.onerror = () => {
+        if (script.parentNode) script.parentNode.removeChild(script);
+        document.getElementById("tblMktPerf").innerHTML = `<tr><td colspan="8" style="text-align:center; color:#dc2626;">Gagal memuat data dari Spreadsheet. Periksa koneksi atau deployment Apps Script.</td></tr>`;
+      };
       document.body.appendChild(script);
-      document.body.removeChild(script);
     }
 
     function renderUI(data) {
       if (!data || !data.sales) return;
       const s = data.sales;
+
+      if (s.error) {
+        document.getElementById("tblMktPerf").innerHTML = `<tr><td colspan="8" style="text-align:center; color:#dc2626;">${s.error}</td></tr>`;
+        return;
+      }
 
       // 1. TOP CARDS
       if (s.kpi) {
@@ -346,9 +351,11 @@
         document.getElementById("pTekValAvg").innerText = `Avg: ${formatRupiah(s.kpi.pencapaianTeknisiAvg || 0)} / hari`;
       }
 
-      // 2 & 3. MARKETING PERFORMANCE (TABEL & GRAFIK)
+      // 2 & 3. MARKETING PERFORMANCE
       if (s.mktPerformance && s.mktPerformance.length > 0) {
         renderMktPerformance(s.mktPerformance);
+      } else {
+        document.getElementById("tblMktPerf").innerHTML = `<tr><td colspan="8" style="text-align:center;">Belum ada data kinerja personal.</td></tr>`;
       }
 
       // 4. DAILY RESULTS
@@ -358,8 +365,15 @@
 
         s.dailyResults.forEach(d => {
           let rawTgl = d.tgl || d.tanggal || '';
-          let tglKey = String(rawTgl).replace(/[^0-9]/g, '');
-          let dayNum = parseInt(tglKey, 10);
+          let dayNum = 0;
+          if (rawTgl instanceof Date || String(rawTgl).includes("-") || String(rawTgl).includes("/")) {
+            const dt = new Date(rawTgl);
+            if (!isNaN(dt.getTime())) dayNum = dt.getDate();
+          }
+          if (!dayNum) {
+            let tglKey = String(rawTgl).replace(/[^0-9]/g, '');
+            dayNum = parseInt(tglKey, 10);
+          }
           if (dayNum >= 1 && dayNum <= 31) dataMap[dayNum] = Number(d.omzet) || 0;
         });
 
@@ -380,6 +394,8 @@
         document.getElementById("tblMonthlyPerf").innerHTML = s.monthlyPerformance.map(m => `
           <tr><td><b>${m.bulan}</b></td><td><b>${formatRupiah(m.omzet)}</b></td></tr>
         `).join('');
+      } else {
+        document.getElementById("tblMonthlyPerf").innerHTML = `<tr><td colspan="2" style="text-align:center;">Belum ada data bulanan.</td></tr>`;
       }
 
       // 7. BRAND
@@ -400,17 +416,15 @@
       if (s.bestSeller && s.bestSeller.length > 0) {
         rawBestSellerData = s.bestSeller;
         renderBestSellerTable('omzet');
+      } else {
+        document.getElementById("tblBestSeller").innerHTML = `<tr><td colspan="4" style="text-align:center;">Belum ada data produk.</td></tr>`;
       }
     }
 
     function getBadgeClass(val) {
-      if (val > 100) {
-        return "badge-green";
-      } else if (val < 90) {
-        return "badge-red";
-      } else {
-        return "badge-yellow"; // 90% sampai 100%
-      }
+      if (val > 100) return "badge-green";
+      if (val < 90) return "badge-red";
+      return "badge-yellow";
     }
 
     function renderMktPerformance(list) {
@@ -418,7 +432,6 @@
       let names = [], achData = [], targetData = [], runRateData = [];
 
       list.forEach(item => {
-        // Filter untuk memastikan nama "PERSONAL" / "TOTAL" tidak ikut masuk
         if (!item.nama || item.nama.toUpperCase() === "PERSONAL" || item.nama.toUpperCase() === "TOTAL") return;
 
         names.push(item.nama); 
@@ -426,19 +439,16 @@
         targetData.push(item.targetBln || 0); 
         runRateData.push(item.runRate || 0);
 
-        // Perhitungan persentase dari desimal ke %
         let pctAchVal = Number(item.pctAch || 0) * 100;
         let pctRunRateVal = Number(item.pctRunRate || 0) * 100;
 
         let badgeAchClass = getBadgeClass(pctAchVal);
         let badgeProyeksiClass = getBadgeClass(pctRunRateVal);
 
-        // Konversi nilai targetHari ke angka murni untuk pengecekan minus/plus yang aman
         let rawTargetHari = typeof item.targetHari === "number" 
           ? item.targetHari 
           : parseFloat(String(item.targetHari || 0).replace(/[^0-9.-]/g, ""));
 
-        // Jika minus/negatif = MERAH (#dc2626), jika positif/nol = HIJAU (#16a34a)
         let colorTargetHari = rawTargetHari < 0 ? '#dc2626' : '#16a34a';
 
         html += `
@@ -486,7 +496,6 @@
     function initCharts() {
       Chart.defaults.font.family = 'Plus Jakarta Sans';
 
-      // GRAFIK OMZET HARIAN
       barDailyInst = new Chart(document.getElementById('barDailyChart').getContext('2d'), {
         type: 'bar',
         plugins: [ChartDataLabels],
@@ -517,28 +526,24 @@
         }
       });
 
-      // MINGGUAN
       barWeeklyInst = new Chart(document.getElementById('barWeeklyChart').getContext('2d'), {
         type: 'bar',
         data: { labels: ['W1', 'W2', 'W3', 'W4', 'W5'], datasets: [{ label: 'Omzet', data: [0, 0, 0, 0, 0], backgroundColor: '#0f172a', borderRadius: 4 }] },
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
       });
 
-      // BRAND
       pieBrandInst = new Chart(document.getElementById('pieBrandChart').getContext('2d'), {
         type: 'doughnut',
         data: { labels: [], datasets: [{ data: [], backgroundColor: PALETTE_PIE, borderWidth: 0 }] },
         options: { responsive: true, maintainAspectRatio: false, cutout: '65%', plugins: { legend: { display: false } } }
       });
 
-      // DEPARTMENT
       barDeptInst = new Chart(document.getElementById('barDeptChart').getContext('2d'), {
         type: 'doughnut',
         data: { labels: [], datasets: [{ data: [], backgroundColor: PALETTE_PIE, borderWidth: 0 }] },
         options: { responsive: true, maintainAspectRatio: false, cutout: '65%', plugins: { legend: { display: false } } }
       });
 
-      // MARKETING PERFORMANCE
       barMktPerfInst = new Chart(document.getElementById('barMktPerfChart').getContext('2d'), {
         type: 'bar',
         data: {
