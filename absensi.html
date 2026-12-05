@@ -367,7 +367,7 @@
               <textarea id="izinKet" class="form-control" rows="3" placeholder="Tuliskan alasan izin atau keterangan sakit..." required></textarea>
             </div>
             <button type="submit" id="btnIzinSubmit" class="btn-absen-main">
-              <i class="fa-solid fa-paper-plane"></i> Kirim Pengajuan
+              <i class="fa-brands fa-whatsapp" style="font-size:16px;"></i> Kirim Pengajuan & WhatsApp
             </button>
           </form>
         </div>
@@ -864,16 +864,36 @@
       e.preventDefault();
       if (!currentUser) return;
 
+      const namaStaf = (currentUser.nama || currentUser.username || "STAFF").toUpperCase();
+      const divisiStaf = (currentUser.devisi || "-").toUpperCase();
       const status = document.getElementById("izinStatus").value;
       const ket = document.getElementById("izinKet").value.trim();
       const btn = document.getElementById("btnIzinSubmit");
       btn.disabled = true;
       btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Mengirim...`;
 
+      // Siapkan format pesan WhatsApp ke nomor tujuan (082357509731 -> 6282357509731)
+      const waNumber = "6282357509731";
+      const now = new Date();
+      const tglWaktu = now.toLocaleDateString('id-ID', {
+        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+      }) + ` pukul ${String(now.getHours()).padStart(2, '0')}.${String(now.getMinutes()).padStart(2, '0')} WITA`;
+
+      const pesanWa = `*PENGAJUAN ${status} STAF*\n` +
+        `Cabang: PALOPO\n\n` +
+        `• *Nama Staf:* ${namaStaf}\n` +
+        `• *Divisi:* ${divisiStaf}\n` +
+        `• *Jenis Pengajuan:* ${status}\n` +
+        `• *Waktu Pengajuan:* ${tglWaktu}\n` +
+        `• *Alasan / Keterangan:*\n${ket}\n\n` +
+        `_Dikirim otomatis melalui Portal Absensi mahadewa.id_`;
+
+      const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(pesanWa)}`;
+
       try {
         const payload = {
           action: "simpanAbsensi",
-          nama: currentUser.nama || currentUser.username,
+          nama: namaStaf,
           status: status,
           keterangan: ket,
           base64Image: ""
@@ -887,15 +907,19 @@
         });
 
         btn.disabled = false;
-        btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> Kirim Pengajuan`;
+        btn.innerHTML = `<i class="fa-brands fa-whatsapp" style="font-size:16px;"></i> Kirim Pengajuan & WhatsApp`;
         document.getElementById("izinKet").value = "";
-        showToast(`Pengajuan ${status} berhasil dikirim!`);
+        showToast(`Pengajuan ${status} tersimpan! Membuka WhatsApp...`);
         switchAbsensiSubTab('absen');
         setTimeout(() => fetchStats(), 1400);
+
+        // Buka WhatsApp langsung ke nomor 082357509731
+        window.open(waUrl, "_blank");
       } catch (err) {
         btn.disabled = false;
-        btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> Kirim Pengajuan`;
-        showToast("Gagal mengirim pengajuan izin.", true);
+        btn.innerHTML = `<i class="fa-brands fa-whatsapp" style="font-size:16px;"></i> Kirim Pengajuan & WhatsApp`;
+        showToast("Gagal mengirim ke server, mengalihkan ke WhatsApp...", true);
+        window.open(waUrl, "_blank");
       }
     }
 
