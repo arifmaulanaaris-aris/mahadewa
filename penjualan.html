@@ -161,7 +161,7 @@
     <div class="content">
       <div id="penjualan" class="tab-page">
         
-        <!-- 1. PENCAPAIAN TOKO / TOTAL INVOICE / MARKETING / ADMIN / TEKNISI -->
+        <!-- 1. PENCAPAIAN TOKO (G11) / TOTAL INVOICE (J30) / MARKETING (M13) / ADMIN (M14) / TEKNISI (M15) -->
         <div class="top-cards">
           <div class="card main-card">
             <div class="card-top-row"><span class="card-head">Total Omset</span></div>
@@ -190,7 +190,7 @@
           </div>
         </div>
 
-        <!-- 2. TABEL KINERJA PERSONAL MARKETING -->
+        <!-- 2. TABEL KINERJA PERSONAL (F22:M28) -->
         <div class="box-panel full-width">
           <div class="panel-header"><span>Kinerja Personal</span></div>
           <div class="table-container">
@@ -212,25 +212,27 @@
           </div>
         </div>
 
-        <!-- 3. PERBANDINGAN REVENUE & PROYEKSI MARKETING -->
+        <!-- 3. PERBANDINGAN REVENUE & PROYEKSI MARKETING (F22:M28) -->
         <div class="box-panel full-width">
           <div class="panel-header"><span>Perbandingan Revenue & Proyeksi Staff</span></div>
           <div class="chart-scroll-wrapper"><div class="chart-wrapper" style="height: 260px;"><canvas id="barMktPerfChart"></canvas></div></div>
         </div>
 
-        <!-- 4. DAILY RESULTS (OMZET HARIAN) -->
+        <!-- 4. DAILY RESULTS (B4:C34 -> 1-31) -->
         <div class="box-panel full-width">
           <div class="panel-header"><span>Daily Results</span></div>
           <div class="chart-scroll-wrapper"><div class="chart-wrapper"><canvas id="barDailyChart"></canvas></div></div>
         </div>
 
-        <!-- GRID KELOMPOK 5 & 6 -->
+        <!-- GRID KELOMPOK 5, 6, 7 & 8 -->
         <div class="sales-grid">
+          <!-- PERFORMA MINGGUAN (F13:G16) -->
           <div class="box-panel">
             <div class="panel-header"><span>Performa Mingguan</span></div>
             <div class="chart-scroll-wrapper"><div class="chart-wrapper" style="min-width:100%;"><canvas id="barWeeklyChart"></canvas></div></div>
           </div>
 
+          <!-- PERFORMA BULANAN (Y4:Z15) -->
           <div class="box-panel">
             <div class="panel-header"><span>Performa Bulanan</span></div>
             <div class="table-container" style="height: 220px;">
@@ -241,18 +243,20 @@
             </div>
           </div>
 
+          <!-- PERFORMA BY BRAND (S4:T12) -->
           <div class="box-panel">
             <div class="panel-header"><span>Performa By Brand</span></div>
             <div class="chart-wrapper" style="min-width:100%;"><canvas id="pieBrandChart"></canvas></div>
           </div>
 
+          <!-- PERFORMA BY DEPARTMENT (Y21:Z39) -->
           <div class="box-panel">
             <div class="panel-header"><span>Performa By Department</span></div>
             <div class="chart-wrapper" style="min-width:100%;"><canvas id="barDeptChart"></canvas></div>
           </div>
         </div>
 
-        <!-- 9. TOP BEST SELLER PRODUCT -->
+        <!-- 9. TOP BEST SELLER PRODUCT (AS4:AU1000) -->
         <div class="box-panel full-width">
           <div class="panel-header">
             <span>Top Best Seller Product</span>
@@ -336,10 +340,10 @@
         return;
       }
 
-      // 1. TOP CARDS
+      // 1. TOP CARDS (G11, J30, M13, M14, M15)
       if (s.kpi) {
         document.getElementById("pPencapaianToko").innerText = formatRupiah(s.kpi.pencapaianToko);
-        document.getElementById("pTotalInv").innerText = s.kpi.totalInvoice || 0;
+        document.getElementById("pTotalInv").innerText = (s.kpi.totalInvoice || 0).toLocaleString('id-ID');
         document.getElementById("pMktVal").innerText = formatRupiah(s.kpi.pencapaianMarketing);
         document.getElementById("pAdmVal").innerText = formatRupiah(s.kpi.pencapaianAdmin);
         document.getElementById("pTekVal").innerText = formatRupiah(s.kpi.pencapaianTeknisi);
@@ -351,29 +355,21 @@
         document.getElementById("pTekValAvg").innerText = `Avg: ${formatRupiah(s.kpi.pencapaianTeknisiAvg || 0)} / hari`;
       }
 
-      // 2 & 3. MARKETING PERFORMANCE
+      // 2 & 3. KINERJA PERSONAL (F22:M28)
       if (s.mktPerformance && s.mktPerformance.length > 0) {
         renderMktPerformance(s.mktPerformance);
       } else {
         document.getElementById("tblMktPerf").innerHTML = `<tr><td colspan="8" style="text-align:center;">Belum ada data kinerja personal.</td></tr>`;
       }
 
-      // 4. DAILY RESULTS
+      // 4. DAILY RESULTS (B4:C34 -> 1-31)
       if (s.dailyResults && barDailyInst) {
         let full31Days = Array.from({ length: 31 }, (_, i) => String(i + 1));
         let dataMap = {};
 
         s.dailyResults.forEach(d => {
           let rawTgl = d.tgl || d.tanggal || '';
-          let dayNum = 0;
-          if (rawTgl instanceof Date || String(rawTgl).includes("-") || String(rawTgl).includes("/")) {
-            const dt = new Date(rawTgl);
-            if (!isNaN(dt.getTime())) dayNum = dt.getDate();
-          }
-          if (!dayNum) {
-            let tglKey = String(rawTgl).replace(/[^0-9]/g, '');
-            dayNum = parseInt(tglKey, 10);
-          }
+          let dayNum = parseInt(String(rawTgl).replace(/[^0-9]/g, ''), 10);
           if (dayNum >= 1 && dayNum <= 31) dataMap[dayNum] = Number(d.omzet) || 0;
         });
 
@@ -382,14 +378,14 @@
         barDailyInst.update();
       }
 
-      // 5. MINGGUAN
+      // 5. PERFORMA MINGGUAN (F13:G16)
       if (s.weeklyResults && barWeeklyInst) {
         barWeeklyInst.data.labels = s.weeklyResults.map(w => w.minggu || '-');
         barWeeklyInst.data.datasets[0].data = s.weeklyResults.map(w => w.omzet);
         barWeeklyInst.update();
       }
 
-      // 6. BULANAN
+      // 6. PERFORMA BULANAN (Y4:Z15)
       if (s.monthlyPerformance && s.monthlyPerformance.length > 0) {
         document.getElementById("tblMonthlyPerf").innerHTML = s.monthlyPerformance.map(m => `
           <tr><td><b>${m.bulan}</b></td><td><b>${formatRupiah(m.omzet)}</b></td></tr>
@@ -398,21 +394,21 @@
         document.getElementById("tblMonthlyPerf").innerHTML = `<tr><td colspan="2" style="text-align:center;">Belum ada data bulanan.</td></tr>`;
       }
 
-      // 7. BRAND
+      // 7. PERFORMA BY BRAND (S4:T12)
       if (s.byBrand && pieBrandInst) {
         pieBrandInst.data.labels = s.byBrand.map(b => b.brand);
         pieBrandInst.data.datasets[0].data = s.byBrand.map(b => b.unit);
         pieBrandInst.update();
       }
 
-      // 8. DEPARTMENT
+      // 8. PERFORMA BY DEPARTMENT (Y21:Z39)
       if (s.byDept && barDeptInst) {
         barDeptInst.data.labels = s.byDept.map(d => d.dept);
         barDeptInst.data.datasets[0].data = s.byDept.map(d => d.nilai);
         barDeptInst.update();
       }
 
-      // 9. BEST SELLER
+      // 9. TOP BEST SELLER PRODUCT (AS4:AU1000)
       if (s.bestSeller && s.bestSeller.length > 0) {
         rawBestSellerData = s.bestSeller;
         renderBestSellerTable('omzet');
@@ -528,20 +524,20 @@
 
       barWeeklyInst = new Chart(document.getElementById('barWeeklyChart').getContext('2d'), {
         type: 'bar',
-        data: { labels: ['W1', 'W2', 'W3', 'W4', 'W5'], datasets: [{ label: 'Omzet', data: [0, 0, 0, 0, 0], backgroundColor: '#0f172a', borderRadius: 4 }] },
+        data: { labels: ['W1', 'W2', 'W3', 'W4'], datasets: [{ label: 'Omzet', data: [0, 0, 0, 0], backgroundColor: '#0f172a', borderRadius: 4 }] },
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
       });
 
       pieBrandInst = new Chart(document.getElementById('pieBrandChart').getContext('2d'), {
         type: 'doughnut',
         data: { labels: [], datasets: [{ data: [], backgroundColor: PALETTE_PIE, borderWidth: 0 }] },
-        options: { responsive: true, maintainAspectRatio: false, cutout: '65%', plugins: { legend: { display: false } } }
+        options: { responsive: true, maintainAspectRatio: false, cutout: '65%', plugins: { legend: { display: true, position: 'right', labels: { boxWidth: 10, font: { size: 11, weight: '700' } } } } }
       });
 
       barDeptInst = new Chart(document.getElementById('barDeptChart').getContext('2d'), {
         type: 'doughnut',
         data: { labels: [], datasets: [{ data: [], backgroundColor: PALETTE_PIE, borderWidth: 0 }] },
-        options: { responsive: true, maintainAspectRatio: false, cutout: '65%', plugins: { legend: { display: false } } }
+        options: { responsive: true, maintainAspectRatio: false, cutout: '65%', plugins: { legend: { display: true, position: 'right', labels: { boxWidth: 10, font: { size: 11, weight: '700' } } } } }
       });
 
       barMktPerfInst = new Chart(document.getElementById('barMktPerfChart').getContext('2d'), {
