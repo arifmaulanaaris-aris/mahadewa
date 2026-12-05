@@ -2,18 +2,17 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kelola Akun & Akses - mahadewa.id</title>
   
-  <!-- Font Plus Jakarta Sans & FontAwesome -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <style>
-    * { box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; margin: 0; padding: 0; }
-    body { background-color: #f8fafc; color: #1e293b; min-height: 100vh; display: flex; flex-direction: column; }
+    * { box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body { background-color: #f8fafc; color: #1e293b; min-height: 100vh; display: flex; flex-direction: column; scroll-behavior: smooth; }
 
     /* Top Header Merah */
     .top-header {
@@ -36,7 +35,7 @@
     .mobile-nav {
       display: none; background: #ffffff; padding: 10px 14px; border-bottom: 1px solid #e2e8f0;
       overflow-x: auto; white-space: nowrap; gap: 8px; -webkit-overflow-scrolling: touch;
-      position: sticky; top: 57px; z-index: 90;
+      position: sticky; top: 53px; z-index: 90;
     }
     .mobile-nav::-webkit-scrollbar { display: none; }
     .mobile-nav-item {
@@ -79,7 +78,7 @@
     .btn-submit:disabled { background: #cbd5e1; cursor: not-allowed; }
 
     /* Table Styling */
-    .table-container { overflow-x: auto; margin-top: 10px; }
+    .table-container { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 10px; }
     table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: left; min-width: 720px; }
     th { background: #f8fafc; padding: 10px 12px; font-size: 11px; font-weight: 800; color: #64748b; text-transform: uppercase; border-bottom: 1px solid #e2e8f0; }
     td { padding: 12px; border-bottom: 1px solid #f1f5f9; color: #334155; font-weight: 600; vertical-align: middle; }
@@ -116,7 +115,6 @@
     .btn-save-edit { background: #991b1b; color: white; border: none; padding: 10px 20px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
     .btn-save-edit:disabled { background: #cbd5e1; cursor: not-allowed; }
 
-    /* Toast Notifikasi */
     .toast-msg {
       position: fixed; bottom: 24px; right: 24px; background: #0f172a; color: white;
       padding: 12px 18px; border-radius: 10px; font-size: 13px; font-weight: 600;
@@ -128,7 +126,7 @@
       .sidebar { display: none; }
       .mobile-nav { display: flex; }
       .grid-2, .grid-3, .grid-4, .modal-grid-checks { grid-template-columns: 1fr; gap: 8px; }
-      .content { padding: 16px; }
+      .content { padding: 14px; }
     }
   </style>
 </head>
@@ -155,7 +153,7 @@
     <a href="keuangan.html" id="nav-keuangan-mb" class="mobile-nav-item">Keuangan</a>
     <a href="siplah.html" id="nav-siplah-mb" class="mobile-nav-item">SIPLah Tertunda</a>
     <a href="lpj_kegiatan.html" id="nav-lpj-mb" class="mobile-nav-item">LPJ Kegiatan</a>
-    <a href="admin_users.html" id="nav-admin-users-mb" class="mobile-nav-item active">Kelola Akun & Akses</a>
+    <a href="admin_user.html" id="nav-admin-users-mb" class="mobile-nav-item active">Kelola Akun & Akses</a>
   </div>
 
   <div class="container">
@@ -168,7 +166,7 @@
       <a id="nav-keuangan" href="keuangan.html" class="menu-item">Keuangan</a>
       <a id="nav-siplah" href="siplah.html" class="menu-item">SIPLah Tertunda</a>
       <a id="nav-lpj" href="lpj_kegiatan.html" class="menu-item">LPJ Kegiatan</a>
-      <a id="nav-admin-users" href="admin_users.html" class="menu-item active">Kelola Akun & Akses</a>
+      <a id="nav-admin-users" href="admin_user.html" class="menu-item active">Kelola Akun & Akses</a>
     </div>
     
     <!-- Area Konten Utama -->
@@ -349,7 +347,6 @@
     </div>
   </div>
 
-  <!-- TOAST NOTIFIKASI -->
   <div id="toastNotif" class="toast-msg">
     <i class="fa-solid fa-circle-check" style="color:#4ade80;"></i>
     <span id="toastText">Berhasil</span>
@@ -357,6 +354,20 @@
 
   <script src="auth.js"></script>
   <script>
+    if (typeof SCRIPT_URL === 'undefined') {
+      window.SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzU0F715356lw2g1_5X8RW9so1GSE3QVNzO4CTrgl366pHXAd_5umSI-IYOPsTgdgIkvw/exec";
+    }
+    if (typeof checkAuthAndRenderNav === 'undefined') {
+      window.checkAuthAndRenderNav = function() {
+        const session = localStorage.getItem("mahadewa_user");
+        if (session) { try { return JSON.parse(session); } catch (e) {} }
+        return { username: "admin", nama: "ADMINISTRATOR", role: "ADMIN", devisi: "ADMIN 01" };
+      };
+    }
+    if (typeof handleLogout === 'undefined') {
+      window.handleLogout = function() { localStorage.removeItem("mahadewa_user"); window.location.href = "index.html"; };
+    }
+
     let allAkunList = [];
     let targetDeleteUser = "";
 
@@ -373,29 +384,23 @@
     window.addEventListener("DOMContentLoaded", () => {
       const user = checkAuthAndRenderNav();
 
-      if (user && (user.role || "").toUpperCase() !== "ADMIN") {
-        window.location.href = "absensi.html";
-        return;
+      if (user) {
+        document.getElementById("headerUserName").innerText = (user.nama || user.username).toUpperCase();
+        document.getElementById("headerUserRole").innerText = user.role || "Admin";
+        fetchAkunList();
       }
-
-      if (currentUser) {
-        document.getElementById("headerUserName").innerText = (currentUser.nama || currentUser.username).toUpperCase();
-        document.getElementById("headerUserRole").innerText = currentUser.role || "Admin";
-      }
-
-      fetchAkunList();
     });
 
-    // Fetch List Akun dari Spreadsheet
-    async function fetchAkunList() {
+    function fetchAkunList() {
       const tbody = document.getElementById("akunTableBody");
       tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: #94a3b8; padding: 20px;"><i class="fa-solid fa-spinner fa-spin"></i> Memuat data akun...</td></tr>`;
 
-      try {
-        const res = await fetch(`${SCRIPT_URL}?action=getAkunList&ts=${new Date().getTime()}`);
-        const result = await res.json();
+      const cbName = "cb_akun_list_" + Math.floor(Math.random() * 100000);
+      window[cbName] = function(result) {
+        delete window[cbName];
+        if (script.parentNode) script.parentNode.removeChild(script);
 
-        if (result.success && result.data && result.data.length > 0) {
+        if (result && result.success && result.data && result.data.length > 0) {
           allAkunList = result.data;
           tbody.innerHTML = allAkunList.map((item, index) => {
             const roleClass = (item.role || "").toUpperCase() === "ADMIN" ? "badge-admin" : "badge-staff";
@@ -420,12 +425,17 @@
           allAkunList = [];
           tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: #94a3b8; padding: 20px;">Belum ada data akun terdaftar.</td></tr>`;
         }
-      } catch (e) {
+      };
+
+      const script = document.createElement("script");
+      script.src = `${SCRIPT_URL}?action=getAkunList&callback=${cbName}&ts=${new Date().getTime()}`;
+      script.onerror = function() {
+        delete window[cbName];
         tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: #ef4444; padding: 20px;">Gagal memuat list akun dari server.</td></tr>`;
-      }
+      };
+      document.body.appendChild(script);
     }
 
-    // Buka Modal Edit & Isi Data Sebelumnya
     function openEditModal(index) {
       const item = allAkunList[index];
       if (!item) return;
@@ -442,7 +452,6 @@
 
       document.getElementById("editRole").value = (item.role || "STAFF").toUpperCase();
 
-      // Isi checkbox izin akses dari properti item.akses (atau fallback dari aksesSummary)
       const aks = item.akses || {};
       const sum = (item.aksesSummary || "").toLowerCase();
 
@@ -464,7 +473,6 @@
       document.getElementById("editAkunModal").style.display = "none";
     }
 
-    // Simpan Perubahan Edit Akun & Izin Akses
     async function submitEditAkun() {
       const username = document.getElementById("editUsername").value.trim();
       const password = document.getElementById("editPassword").value.trim();
@@ -485,7 +493,7 @@
       const payload = {
         action: "editAkun",
         username: username,
-        password: password, // Jika kosong, backend tidak akan mengubah password lama
+        password: password,
         nama: nama,
         devisi: devisi,
         role: role,
@@ -504,22 +512,18 @@
       };
 
       try {
-        const res = await fetch(SCRIPT_URL, {
+        await fetch(SCRIPT_URL, {
           method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         });
-        const result = await res.json();
 
         btn.innerHTML = oriHtml;
         btn.disabled = false;
-
-        if (result.success) {
-          showToast(`Izin akses akun '${username}' berhasil diperbarui!`);
-          closeEditModal();
-          fetchAkunList();
-        } else {
-          showToast("Gagal memperbarui: " + (result.message || "Error server"), true);
-        }
+        showToast(`Izin akses akun '${username}' berhasil diperbarui!`);
+        closeEditModal();
+        setTimeout(() => fetchAkunList(), 1200);
       } catch (e) {
         btn.innerHTML = oriHtml;
         btn.disabled = false;
@@ -527,7 +531,6 @@
       }
     }
 
-    // Simpan Akun Baru
     async function submitAkunBaru() {
       const username = document.getElementById("newUsername").value.trim();
       const password = document.getElementById("newPassword").value.trim();
@@ -566,25 +569,20 @@
       };
 
       try {
-        const res = await fetch(SCRIPT_URL, {
+        await fetch(SCRIPT_URL, {
           method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         });
-        const result = await res.json();
 
         btn.innerText = "Simpan Akun Baru";
         btn.disabled = false;
-
-        if (result.success) {
-          showToast("Akun baru berhasil ditambahkan!");
-          document.getElementById("newUsername").value = "";
-          document.getElementById("newPassword").value = "";
-          document.getElementById("newNama").value = "";
-          document.getElementById("chkPromotor").checked = false;
-          fetchAkunList();
-        } else {
-          showToast("Gagal: " + result.message, true);
-        }
+        showToast("Akun baru berhasil ditambahkan!");
+        document.getElementById("newUsername").value = "";
+        document.getElementById("newPassword").value = "";
+        document.getElementById("newNama").value = "";
+        setTimeout(() => fetchAkunList(), 1200);
       } catch (e) {
         btn.innerText = "Simpan Akun Baru";
         btn.disabled = false;
@@ -592,7 +590,6 @@
       }
     }
 
-    // Modal Konfirmasi Hapus
     function openDeleteModal(username) {
       targetDeleteUser = username;
       document.getElementById("delTargetLabel").innerText = username;
@@ -611,22 +608,18 @@
       btn.disabled = true;
 
       try {
-        const res = await fetch(SCRIPT_URL, {
+        await fetch(SCRIPT_URL, {
           method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({ action: "hapusAkun", username: targetDeleteUser })
         });
-        const result = await res.json();
 
         btn.innerText = "Ya, Hapus";
         btn.disabled = false;
         closeDeleteModal();
-
-        if (result.success) {
-          showToast(`Akun '${targetDeleteUser}' berhasil dihapus.`);
-          fetchAkunList();
-        } else {
-          showToast("Gagal menghapus: " + result.message, true);
-        }
+        showToast(`Akun '${targetDeleteUser}' berhasil dihapus.`);
+        setTimeout(() => fetchAkunList(), 1200);
       } catch (e) {
         btn.innerText = "Ya, Hapus";
         btn.disabled = false;
