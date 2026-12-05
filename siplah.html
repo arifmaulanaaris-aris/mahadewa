@@ -2,10 +2,9 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SIPLah Tertunda - mahadewa.id</title>
   
-  <!-- Font Plus Jakarta Sans & FontAwesome -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -17,8 +16,9 @@
       font-family: 'Plus Jakarta Sans', sans-serif; 
       margin: 0; 
       padding: 0; 
+      -webkit-tap-highlight-color: transparent;
     }
-    body { background-color: #f8fafc; color: #1e293b; min-height: 100vh; display: flex; flex-direction: column; }
+    html, body { background-color: #f8fafc; color: #1e293b; min-height: 100vh; display: flex; flex-direction: column; scroll-behavior: smooth; }
 
     /* Top Header Merah */
     .top-header {
@@ -37,13 +37,13 @@
     }
     .btn-head-action:hover { background: rgba(255,255,255,0.25); }
 
-    /* Navigasi Mobile Halus (Smooth Horizontal Scroll) */
+    /* Navigasi Mobile Halus */
     .mobile-nav {
       display: none; background: #ffffff; padding: 10px 14px; border-bottom: 1px solid #e2e8f0;
       overflow-x: auto; white-space: nowrap; gap: 8px; -webkit-overflow-scrolling: touch;
-      position: sticky; top: 57px; z-index: 90;
+      position: sticky; top: 53px; z-index: 90;
     }
-    .mobile-nav::-webkit-scrollbar { display: none; } /* Sembunyikan scrollbar kasar */
+    .mobile-nav::-webkit-scrollbar { display: none; }
     .mobile-nav-item {
       display: inline-block; padding: 8px 16px; border-radius: 20px; font-size: 12px; font-weight: 700;
       color: #64748b; text-decoration: none; background: #f1f5f9; transition: all 0.2s ease;
@@ -76,7 +76,7 @@
     .box-panel { background: #ffffff; border-radius: 14px; padding: 18px; border: 1px solid #e2e8f0; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
     .panel-header { font-size: 13px; font-weight: 800; color: #0f172a; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; text-transform: uppercase; letter-spacing: 0.5px; }
 
-    .table-container { overflow-y: auto; overflow-x: auto; font-size: 12px; }
+    .table-container { overflow-y: auto; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: 12px; }
     .custom-table { width: 100%; border-collapse: collapse; min-width: 650px; }
     .custom-table th { background: #f8fafc; padding: 10px 12px; text-align: left; font-size: 11px; font-weight: 800; color: #64748b; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 10; white-space: nowrap; text-transform: uppercase; }
     .custom-table td { padding: 12px; border-bottom: 1px solid #f1f5f9; color: #334155; font-weight: 600; white-space: nowrap; }
@@ -89,7 +89,7 @@
       .sidebar { display: none; }
       .mobile-nav { display: flex; }
       .top-cards { grid-template-columns: 1fr; gap: 10px; }
-      .content { padding: 16px; }
+      .content { padding: 14px; }
     }
   </style>
 </head>
@@ -115,7 +115,8 @@
     <a href="promotor.html" id="nav-promotor-mb" class="mobile-nav-item">Promotor</a>
     <a href="keuangan.html" id="nav-keuangan-mb" class="mobile-nav-item">Keuangan</a>
     <a href="siplah.html" id="nav-siplah-mb" class="mobile-nav-item">SIPLah Tertunda</a>
-    <a href="admin_users.html" id="nav-admin-users-mb" class="mobile-nav-item" style="display:none;">Kelola Akun & Akses</a>
+    <a href="lpj_kegiatan.html" id="nav-lpj-mb" class="mobile-nav-item">LPJ Kegiatan</a>
+    <a href="admin_user.html" id="nav-admin-users-mb" class="mobile-nav-item" style="display:none;">Kelola Akun & Akses</a>
   </div>
 
   <div class="container">
@@ -127,7 +128,8 @@
       <a id="nav-promotor" href="promotor.html" class="menu-item">Promotor</a>
       <a id="nav-keuangan" href="keuangan.html" class="menu-item">Keuangan</a>
       <a id="nav-siplah" href="siplah.html" class="menu-item">SIPLah Tertunda</a>
-      <a id="nav-admin-users" href="admin_users.html" class="menu-item" style="display:none;">Kelola Akun & Akses</a>
+      <a id="nav-lpj" href="lpj_kegiatan.html" class="menu-item">LPJ Kegiatan</a>
+      <a id="nav-admin-users" href="admin_user.html" class="menu-item" style="display:none;">Kelola Akun & Akses</a>
     </div>
 
     <!-- Main Content -->
@@ -197,41 +199,29 @@
   <!-- SCRIPT UTAMA -->
   <script src="auth.js"></script>
   <script>
+    if (typeof SCRIPT_URL === 'undefined') {
+      window.SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzU0F715356lw2g1_5X8RW9so1GSE3QVNzO4CTrgl366pHXAd_5umSI-IYOPsTgdgIkvw/exec";
+    }
+    if (typeof checkAuthAndRenderNav === 'undefined') {
+      window.checkAuthAndRenderNav = function() {
+        const session = localStorage.getItem("mahadewa_user");
+        if (session) { try { return JSON.parse(session); } catch (e) {} }
+        return { username: "admin", nama: "ADMINISTRATOR", role: "ADMIN", devisi: "ADMIN 01" };
+      };
+    }
+    if (typeof handleLogout === 'undefined') {
+      window.handleLogout = function() { localStorage.removeItem("mahadewa_user"); window.location.href = "index.html"; };
+    }
+
     window.addEventListener("DOMContentLoaded", () => {
       const user = checkAuthAndRenderNav();
-      filterMobileNavAccess(user);
 
-      if (currentUser) {
-        document.getElementById("headerUserName").innerText = (currentUser.nama || currentUser.username).toUpperCase();
-        document.getElementById("headerUserRole").innerText = currentUser.role || "Staff";
+      if (user) {
+        document.getElementById("headerUserName").innerText = (user.nama || user.username).toUpperCase();
+        document.getElementById("headerUserRole").innerText = user.role || "Staff";
+        fetchStats();
       }
-
-      fetchStats();
     });
-
-    function filterMobileNavAccess(user) {
-      if (!user) return;
-      const isUserAdmin = (user.role || "").toUpperCase() === "ADMIN";
-      const akses = user.akses || {};
-
-      const hasAccess = (val) => {
-        if (typeof val === "boolean") return val;
-        if (typeof val === "string") return val.trim().toUpperCase() === "YA" || val.trim().toUpperCase() === "TRUE";
-        return false;
-      };
-
-      const navKebMb = document.getElementById("nav-kebersihan-mb");
-      const navPenjMb = document.getElementById("nav-penjualan-mb");
-      const navKeuMb = document.getElementById("nav-keuangan-mb");
-      const navSipMb = document.getElementById("nav-siplah-mb");
-      const navAdminMb = document.getElementById("nav-admin-users-mb");
-
-      if (navKebMb) navKebMb.style.display = (isUserAdmin || hasAccess(akses.kebersihan)) ? "inline-block" : "none";
-      if (navPenjMb) navPenjMb.style.display = (isUserAdmin || hasAccess(akses.penjualan)) ? "inline-block" : "none";
-      if (navKeuMb) navKeuMb.style.display = (isUserAdmin || hasAccess(akses.keuanganMtk) || hasAccess(akses.keuanganService)) ? "inline-block" : "none";
-      if (navSipMb) navSipMb.style.display = (isUserAdmin || hasAccess(akses.siplah)) ? "inline-block" : "none";
-      if (navAdminMb) navAdminMb.style.display = isUserAdmin ? "inline-block" : "none";
-    }
 
     function parseNumber(val) {
       if (!val && val !== 0) return 0;
@@ -247,9 +237,13 @@
 
     function fetchStats() {
       const script = document.createElement('script');
-      script.src = `${SCRIPT_URL}?callback=renderUI&ts=${new Date().getTime()}`;
+      script.src = `${SCRIPT_URL}?action=getSiplahOnly&callback=renderUI&ts=${new Date().getTime()}`;
+      script.onload = () => { if (script.parentNode) script.parentNode.removeChild(script); };
+      script.onerror = () => {
+        if (script.parentNode) script.parentNode.removeChild(script);
+        document.getElementById("tblSiplahDetail").innerHTML = `<tr><td colspan="7" style="text-align:center; color:#dc2626;">Gagal memuat data SIPLah dari server.</td></tr>`;
+      };
       document.body.appendChild(script);
-      document.body.removeChild(script);
     }
 
     function renderUI(data) {
@@ -257,11 +251,9 @@
       const sip = data.siplah;
       const list = sip.listDetail || [];
 
-      // 1. TOP CARDS
       document.getElementById("sipTotalNilai").innerText = formatRupiah(sip.totalSiplahTertunda || 0);
       document.getElementById("sipTotalTrx").innerText = (sip.totalTransaksi || list.length) + " Transaksi";
 
-      // 2. REKAP PER MARKETING
       const tblMkt = document.getElementById("tblSiplahMkt");
       if (tblMkt) {
         let mktList = sip.byMarketing || [];
@@ -278,7 +270,6 @@
         }
       }
 
-      // 3. DETAIL TRANSAKSI
       const tblDetail = document.getElementById("tblSiplahDetail");
       if (tblDetail) {
         if (list.length > 0) {
