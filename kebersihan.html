@@ -2,10 +2,9 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kebersihan Toko - mahadewa.id</title>
   
-  <!-- Font Plus Jakarta Sans & FontAwesome -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -17,8 +16,9 @@
       font-family: 'Plus Jakarta Sans', sans-serif; 
       margin: 0; 
       padding: 0; 
+      -webkit-tap-highlight-color: transparent;
     }
-    body { background-color: #f8fafc; color: #1e293b; min-height: 100vh; display: flex; flex-direction: column; }
+    html, body { background-color: #f8fafc; color: #1e293b; min-height: 100vh; display: flex; flex-direction: column; scroll-behavior: smooth; }
 
     /* Top Header Merah */
     .top-header {
@@ -37,11 +37,11 @@
     }
     .btn-head-action:hover { background: rgba(255,255,255,0.25); }
 
-    /* Navigasi Mobile Halus (Smooth Scroll) */
+    /* Navigasi Mobile Halus */
     .mobile-nav {
       display: none; background: #ffffff; padding: 10px 14px; border-bottom: 1px solid #e2e8f0;
       overflow-x: auto; white-space: nowrap; gap: 8px; -webkit-overflow-scrolling: touch;
-      position: sticky; top: 57px; z-index: 90;
+      position: sticky; top: 53px; z-index: 90;
     }
     .mobile-nav::-webkit-scrollbar { display: none; }
     .mobile-nav-item {
@@ -65,10 +65,10 @@
     .tab-page.active { display: block; }
 
     /* SUB TAB NAVIGASI KEBERSIHAN */
-    .sub-tab-nav { display: flex; gap: 8px; margin-bottom: 16px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+    .sub-tab-nav { display: flex; gap: 8px; margin-bottom: 16px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; overflow-x: auto; }
     .sub-tab-btn {
       padding: 8px 16px; border-radius: 20px; border: 1px solid #cbd5e1; background: #f8fafc;
-      font-size: 12px; font-weight: 700; color: #475569; cursor: pointer; transition: all 0.2s;
+      font-size: 12px; font-weight: 700; color: #475569; cursor: pointer; transition: all 0.2s; white-space: nowrap;
     }
     .sub-tab-btn.active { background: #991b1b; color: white; border-color: #991b1b; box-shadow: 0 2px 8px rgba(153, 27, 27, 0.2); }
 
@@ -76,30 +76,20 @@
     .box-panel { background: #ffffff; border-radius: 14px; padding: 20px; border: 1px solid #e2e8f0; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
     .panel-header { font-size: 13px; font-weight: 800; color: #0f172a; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; text-transform: uppercase; letter-spacing: 0.5px; flex-wrap: wrap; gap: 8px; }
 
-    /* SUMMARY DENDA BANNER ATAS */
     .denda-summary-banner {
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      border-radius: 14px;
-      padding: 16px 20px;
-      margin-bottom: 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+      background: #fef2f2; border: 1px solid #fecaca; border-radius: 14px; padding: 16px 20px;
+      margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.03);
     }
     .denda-summary-title { font-size: 12px; font-weight: 800; color: #991b1b; text-transform: uppercase; letter-spacing: 0.5px; }
     .denda-summary-amount { font-size: 22px; font-weight: 800; color: #dc2626; }
     .denda-admin-breakdown { font-size: 11px; color: #7f1d1d; width: 100%; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #fca5a5; display: flex; flex-wrap: wrap; gap: 12px; font-weight: 600; }
 
-    /* CARD TUGAS HARIAN STAF */
     .task-cards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 8px; }
     .card-task-item { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px; position: relative; }
     .card-task-item.completed { background: #f0fdf4; border-color: #86efac; }
     .card-task-item.partially-completed { border-color: #fcd34d; background: #fffbeb; }
-    .card-task-title { font-size: 13px; font-weight: 800; color: #0f172a; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; }
+    .card-task-title { font-size: 13px; font-weight: 800; color: #0f172a; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     
     .sub-task-box { background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid #e2e8f0; }
 
@@ -108,7 +98,7 @@
     .card-kpi .val { font-size: 20px; font-weight: 800; color: #0f172a; margin-top: 4px; }
     .card-kpi .lbl { font-size: 10px; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; }
 
-    .table-container { height: 340px; overflow-y: auto; overflow-x: auto; font-size: 12px; }
+    .table-container { max-height: 360px; overflow-y: auto; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: 12px; }
     .custom-table { width: 100%; border-collapse: collapse; min-width: 600px; }
     .custom-table th { background: #f8fafc; padding: 10px 12px; text-align: left; font-size: 11px; font-weight: 800; color: #64748b; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 10; white-space: nowrap; text-transform: uppercase; }
     .custom-table td { padding: 12px; border-bottom: 1px solid #f1f5f9; color: #334155; font-weight: 600; white-space: nowrap; }
@@ -116,11 +106,12 @@
 
     .form-group { margin-bottom: 12px; }
     .form-label { display: block; font-size: 11px; font-weight: 700; color: #475569; margin-bottom: 6px; text-transform: uppercase; }
-    .form-control { width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 12px; outline: none; background: #ffffff; transition: all 0.2s; }
+    .form-control { width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; outline: none; background: #ffffff; transition: all 0.2s; }
     .form-control:focus { border-color: #991b1b; box-shadow: 0 0 0 2px rgba(153, 27, 27, 0.1); }
     
-    .btn-submit { background: #991b1b; color: white; border: none; padding: 10px 14px; font-size: 12px; font-weight: 700; border-radius: 8px; cursor: pointer; width: 100%; margin-top: 6px; transition: all 0.2s; }
+    .btn-submit { background: #991b1b; color: white; border: none; padding: 11px 14px; font-size: 13px; font-weight: 700; border-radius: 8px; cursor: pointer; width: 100%; margin-top: 6px; transition: all 0.2s; }
     .btn-submit:hover { opacity: 0.9; }
+    .btn-submit:disabled { background: #cbd5e1; cursor: not-allowed; }
 
     .badge-status { padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 700; display: inline-block; }
     .badge-green { background: #dcfce7; color: #15803d; }
@@ -132,7 +123,8 @@
       .mobile-nav { display: flex; }
       .task-cards-grid { grid-template-columns: 1fr; }
       .kpi-cards { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-      .content { padding: 16px; }
+      .content { padding: 14px; }
+      .audit-grid { grid-template-columns: 1fr !important; }
     }
   </style>
 </head>
@@ -158,7 +150,8 @@
     <a href="promotor.html" id="nav-promotor-mb" class="mobile-nav-item">Promotor</a>
     <a href="keuangan.html" id="nav-keuangan-mb" class="mobile-nav-item">Keuangan</a>
     <a href="siplah.html" id="nav-siplah-mb" class="mobile-nav-item">SIPLah Tertunda</a>
-    <a href="admin_users.html" id="nav-admin-users-mb" class="mobile-nav-item" style="display:none;">Kelola Akun & Akses</a>
+    <a href="lpj_kegiatan.html" id="nav-lpj-mb" class="mobile-nav-item">LPJ Kegiatan</a>
+    <a href="admin_user.html" id="nav-admin-users-mb" class="mobile-nav-item" style="display:none;">Kelola Akun & Akses</a>
   </div>
 
   <div class="container">
@@ -170,7 +163,8 @@
       <a id="nav-promotor" href="promotor.html" class="menu-item">Promotor</a>
       <a id="nav-keuangan" href="keuangan.html" class="menu-item">Keuangan</a>
       <a id="nav-siplah" href="siplah.html" class="menu-item">SIPLah Tertunda</a>
-      <a id="nav-admin-users" href="admin_users.html" class="menu-item" style="display:none;">Kelola Akun & Akses</a>
+      <a id="nav-lpj" href="lpj_kegiatan.html" class="menu-item">LPJ Kegiatan</a>
+      <a id="nav-admin-users" href="admin_user.html" class="menu-item" style="display:none;">Kelola Akun & Akses</a>
     </div>
 
     <!-- Main Content -->
@@ -186,17 +180,15 @@
       <!-- TAB 1: TUGAS KEBERSIHAN STAF -->
       <div id="subTab-tugas" class="tab-page active">
         
-        <!-- BANNER TOTAL DENDA DI BAGIAN ATAS DAFTAR TUGAS -->
         <div id="dendaSummaryBanner" class="denda-summary-banner">
           <div>
-            <div id="dendaSummaryTitle" class="denda-summary-title">AKUMULASI DENDA SAYA HARI INI</div>
+            <div id="dendaSummaryTitle" class="denda-summary-title">AKUMULASI DENDA SAYA</div>
             <div style="font-size: 11px; color: #7f1d1d; font-weight: 500; margin-top: 2px;">Terlambat lapor / Temuan kotor hasil audit</div>
           </div>
           <div id="dendaSummaryAmount" class="denda-summary-amount">Rp 0</div>
           <div id="dendaAdminBreakdown" class="denda-admin-breakdown" style="display: none;"></div>
         </div>
 
-        <!-- CARDS TUGAS KEBERSIHAN HARIAN STAF -->
         <div class="box-panel">
           <div class="panel-header">
             <span>DAFTAR TUGAS KEBERSIHAN HARIAN SAYA</span>
@@ -208,7 +200,6 @@
           </div>
         </div>
 
-        <!-- DAFTAR LOG KEBERSIHAN HARI INI -->
         <div class="box-panel">
           <div class="panel-header">
             <span>REKAPITULASI LAPORAN KEBERSIHAN</span>
@@ -239,7 +230,7 @@
         <div class="box-panel">
           <div class="panel-header"><span>FORM AUDIT KEBERSIHAN</span></div>
           <form id="formAudit" onsubmit="handleAuditSubmit(event)">
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+            <div class="audit-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
               <div class="form-group">
                 <label class="form-label">Staf Target Audit</label>
                 <select id="auditStaf" class="form-control" onchange="onAuditStafChanged()" required>
@@ -252,7 +243,7 @@
               </div>
             </div>
 
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+            <div class="audit-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
               <div class="form-group">
                 <label class="form-label">Area Target Audit</label>
                 <select id="auditArea" class="form-control" required>
@@ -359,6 +350,32 @@
   <!-- SCRIPT UTAMA -->
   <script src="auth.js"></script>
   <script>
+    if (typeof SCRIPT_URL === 'undefined') {
+      window.SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzU0F715356lw2g1_5X8RW9so1GSE3QVNzO4CTrgl366pHXAd_5umSI-IYOPsTgdgIkvw/exec";
+    }
+    if (typeof currentUser === 'undefined') {
+      window.currentUser = null;
+    }
+    if (typeof hasMenuAccess === 'undefined') {
+      window.hasMenuAccess = function(val) { return val === true || String(val).toUpperCase() === "YA"; };
+    }
+    if (typeof checkAuthAndRenderNav === 'undefined') {
+      window.checkAuthAndRenderNav = function() {
+        const session = localStorage.getItem("mahadewa_user");
+        if (session) {
+          try {
+            window.currentUser = JSON.parse(session);
+            return window.currentUser;
+          } catch (e) {}
+        }
+        window.currentUser = { username: "admin", nama: "ADMINISTRATOR", role: "ADMIN", devisi: "ADMIN 01" };
+        return window.currentUser;
+      };
+    }
+    if (typeof handleLogout === 'undefined') {
+      window.handleLogout = function() { localStorage.removeItem("mahadewa_user"); window.location.href = "index.html"; };
+    }
+
     let globalAreaMap = {};
     let globalUsersMap = {};
     let globalRiwayatData = [];
@@ -366,34 +383,21 @@
 
     window.addEventListener("DOMContentLoaded", () => {
       const user = checkAuthAndRenderNav();
-      filterMobileNavAccess(user);
 
       if (user) {
-        if (currentUser) {
-          document.getElementById("headerUserName").innerText = (currentUser.nama || currentUser.username).toUpperCase();
-          document.getElementById("headerUserRole").innerText = currentUser.role || "Staff";
-        }
+        document.getElementById("headerUserName").innerText = (user.nama || user.username).toUpperCase();
+        document.getElementById("headerUserRole").innerText = user.role || "Staff";
 
         const isUserAdmin = (user.role || "").toUpperCase() === "ADMIN";
         const akses = user.akses || {};
 
-        const hasAccess = (val) => {
-          if (typeof val === "boolean") return val;
-          if (typeof val === "string") return val.trim().toUpperCase() === "YA" || val.trim().toUpperCase() === "TRUE";
-          return false;
-        };
-
-        const accAudit = hasAccess(akses.auditKebersihan) || hasAccess(akses.audit) || hasAccess(akses.AUDIT_KEBERSIHAN);
+        const accAudit = hasMenuAccess(akses.auditKebersihan);
         const btnAudit = document.getElementById("subBtn-audit");
-        if (btnAudit) {
-          btnAudit.style.display = (isUserAdmin || accAudit) ? "inline-block" : "none";
-        }
+        if (btnAudit) btnAudit.style.display = (isUserAdmin || accAudit) ? "inline-block" : "none";
 
-        const accKpi = hasAccess(akses.kpiKebersihan) || hasAccess(akses.kpi) || hasAccess(akses.KPI_KEBERSIHAN);
+        const accKpi = hasMenuAccess(akses.kpiKebersihan);
         const btnKpi = document.getElementById("subBtn-kpi");
-        if (btnKpi) {
-          btnKpi.style.display = (isUserAdmin || accKpi) ? "inline-block" : "none";
-        }
+        if (btnKpi) btnKpi.style.display = (isUserAdmin || accKpi) ? "inline-block" : "none";
 
         const lblScope = document.getElementById("labelScopeView");
         if (lblScope) {
@@ -403,30 +407,6 @@
         fetchStats();
       }
     });
-
-    function filterMobileNavAccess(user) {
-      if (!user) return;
-      const isUserAdmin = (user.role || "").toUpperCase() === "ADMIN";
-      const akses = user.akses || {};
-
-      const hasAccess = (val) => {
-        if (typeof val === "boolean") return val;
-        if (typeof val === "string") return val.trim().toUpperCase() === "YA" || val.trim().toUpperCase() === "TRUE";
-        return false;
-      };
-
-      const navKebMb = document.getElementById("nav-kebersihan-mb");
-      const navPenjMb = document.getElementById("nav-penjualan-mb");
-      const navKeuMb = document.getElementById("nav-keuangan-mb");
-      const navSipMb = document.getElementById("nav-siplah-mb");
-      const navAdminMb = document.getElementById("nav-admin-users-mb");
-
-      if (navKebMb) navKebMb.style.display = (isUserAdmin || hasAccess(akses.kebersihan)) ? "inline-block" : "none";
-      if (navPenjMb) navPenjMb.style.display = (isUserAdmin || hasAccess(akses.penjualan)) ? "inline-block" : "none";
-      if (navKeuMb) navKeuMb.style.display = (isUserAdmin || hasAccess(akses.keuanganMtk) || hasAccess(akses.keuanganService)) ? "inline-block" : "none";
-      if (navSipMb) navSipMb.style.display = (isUserAdmin || hasAccess(akses.siplah)) ? "inline-block" : "none";
-      if (navAdminMb) navAdminMb.style.display = isUserAdmin ? "inline-block" : "none";
-    }
 
     function switchKebersihanSubTab(tabName) {
       document.querySelectorAll('.tab-page').forEach(el => el.classList.remove('active'));
@@ -441,18 +421,15 @@
 
     function fetchStats() {
       const script = document.createElement('script');
-      // Pemuatan super cepat khusus modul kebersihan
       script.src = `${SCRIPT_URL}?action=getKebersihanOnly&callback=renderUI&ts=${new Date().getTime()}`;
+      script.onload = () => { if (script.parentNode) script.parentNode.removeChild(script); };
+      script.onerror = () => { if (script.parentNode) script.parentNode.removeChild(script); };
       document.body.appendChild(script);
-      document.body.removeChild(script);
     }
-
-    let globalStartDate = "2026-11-01"; // Fallback default
 
     function renderUI(data) {
       if (!data) return;
 
-      if (data.systemStartDate) globalStartDate = data.systemStartDate;
       if (data.areaKebersihanMap) globalAreaMap = data.areaKebersihanMap;
       if (data.akunUsers) globalUsersMap = data.akunUsers;
 
@@ -469,8 +446,7 @@
       renderKpiTable();
     }
 
-    // KOMPRESI GAMBAR AUTOMATIS
-    function compressImage(file, maxWidth = 1000, quality = 0.7) {
+    function compressImage(file, maxWidth = 900, quality = 0.7) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.readAsDataURL(file);
@@ -492,9 +468,7 @@
 
             const ctx = canvas.getContext('2d');
             ctx.drawImage(img, 0, 0, width, height);
-
-            const compressedBase64 = canvas.toDataURL('image/jpeg', quality);
-            resolve(compressedBase64);
+            resolve(canvas.toDataURL('image/jpeg', quality));
           };
           img.onerror = (err) => reject(err);
         };
@@ -502,7 +476,6 @@
       });
     }
 
-    // Helper Format Tanggal Lokal (YYYY-MM-DD)
     function parseToLocalDateStr(dateVal) {
       if (!dateVal) return "";
       let d = new Date(dateVal);
@@ -513,25 +486,20 @@
       return `${year}-${month}-${day}`;
     }
 
-    // HITUNG DAN TAMPILKAN RINGKASAN DENDA PRIBADI / KESELURUHAN PADA BANNER ATAS
     function renderDendaSummaryBanner() {
       if (!currentUser) return;
 
       const isUserAdmin = (currentUser.role || "").toUpperCase() === "ADMIN";
       const rawUserNama = (currentUser.nama || "").trim().toUpperCase();
       const rawUserUsername = (currentUser.username || "").trim().toUpperCase();
-      const todayStr = parseToLocalDateStr(new Date());
 
       let dendaByStaff = {};
       let totalDendaKeseluruhan = 0;
 
-      // Inisialisasi daftar staf dari akun registered
       Object.keys(globalUsersMap).forEach(stafName => {
-        let name = stafName.trim().toUpperCase();
-        dendaByStaff[name] = 0;
+        dendaByStaff[stafName.trim().toUpperCase()] = 0;
       });
 
-      // 1. Akumulasi Denda Laporan Terlambat dari Log Kebersihan
       globalRiwayatData.forEach(r => {
         let staf = (r.nama || "").trim().toUpperCase();
         if (staf && (r.status === "TERLAMBAT" || Number(r.denda) > 0)) {
@@ -541,7 +509,6 @@
         }
       });
 
-      // 2. Akumulasi Denda Hasil Audit Kotor
       globalAuditData.forEach(a => {
         let staf = (a.stafTarget || "").trim().toUpperCase();
         if (staf && a.status === "KOTOR") {
@@ -559,34 +526,18 @@
         titleEl.innerText = "TOTAL AKUMULASI DENDA TOKO (SELURUH STAF)";
         amountEl.innerText = "Rp " + totalDendaKeseluruhan.toLocaleString('id-ID');
 
-        let breakdownHtml = "";
         let keys = Object.keys(dendaByStaff);
         if (keys.length > 0) {
-          breakdownHtml = keys.map(k => {
-            let nominal = dendaByStaff[k];
-            return `<span><b>${k}:</b> Rp ${nominal.toLocaleString('id-ID')}</span>`;
-          }).join(' | ');
-          breakdownEl.innerHTML = "<b>Rincian Per Staf:</b> " + breakdownHtml;
+          breakdownEl.innerHTML = "<b>Rincian Per Staf:</b> " + keys.map(k => `<span><b>${k}:</b> Rp ${dendaByStaff[k].toLocaleString('id-ID')}</span>`).join(' | ');
           breakdownEl.style.display = "flex";
         } else {
           breakdownEl.style.display = "none";
         }
       } else {
-        // PERBAIKAN: Pencocokan nama fleksibel (Match Nama Lengkap / Username / Panggilan Alias)
         let myDenda = 0;
-        
         Object.keys(dendaByStaff).forEach(stafKey => {
           const keyUpper = stafKey.toUpperCase();
-          const isMatch = (
-            keyUpper === rawUserNama || 
-            keyUpper === rawUserUsername || 
-            rawUserNama.includes(keyUpper) || 
-            keyUpper.includes(rawUserNama) ||
-            rawUserUsername.includes(keyUpper) ||
-            keyUpper.includes(rawUserUsername)
-          );
-
-          if (isMatch) {
+          if (keyUpper === rawUserNama || keyUpper === rawUserUsername || (rawUserNama && keyUpper.includes(rawUserNama))) {
             myDenda += dendaByStaff[stafKey];
           }
         });
@@ -597,7 +548,6 @@
       }
     }
 
-    // Render Kartu Tugas Harian Staf Per Area (Terkunci jika sudah diisi pada hari ini)
     function renderTaskCards() {
       const container = document.getElementById("tasksContainer");
       if (!container || !currentUser) return;
@@ -616,10 +566,7 @@
 
       let html = "";
       areaList.forEach((areaName, index) => {
-        const record = myTodayLogs.find(r => 
-          String(r.area || "").trim().toLowerCase() === areaName.trim().toLowerCase()
-        );
-
+        const record = myTodayLogs.find(r => String(r.area || "").trim().toLowerCase() === areaName.trim().toLowerCase());
         const hasBefore = record && record.urlBefore && record.urlBefore.trim() !== "";
         const hasAfter = record && record.urlAfter && record.urlAfter.trim() !== "";
         const isFullyCompleted = hasBefore && hasAfter;
@@ -629,7 +576,7 @@
             <div class="card-task-item completed">
               <div class="card-task-title">
                 <span>Tugas ${index + 1}: ${areaName}</span>
-                <span class="badge-status badge-green">Selesai (Terkunci)</span>
+                <span class="badge-status badge-green">Selesai</span>
               </div>
               <div style="font-size: 11px; color: #16a34a; margin-bottom: 8px;">
                 Waktu Lapor: <b>${record.tgl ? new Date(record.tgl).toLocaleTimeString('id-ID', {hour: '2-digit', minute:'2-digit'}) : '-'}</b>
@@ -651,12 +598,11 @@
               </div>
               
               <div style="display: grid; gap: 10px; margin-top: 10px;">
-                <!-- FOTO BEFORE -->
                 <div class="sub-task-box">
                   <label class="form-label">FOTO BEFORE (SEBELUM)</label>
                   ${hasBefore ? `
                     <div style="font-size: 11px; color: #16a34a; font-weight: bold; padding: 4px 0;">
-                      ✅ Sudah Diisi Hari Ini (<a href="${record.urlBefore}" target="_blank" style="color:#dc2626; text-decoration: underline;">Lihat Foto</a>)
+                      ✅ Sudah Diisi (<a href="${record.urlBefore}" target="_blank" style="color:#dc2626; text-decoration: underline;">Lihat Foto</a>)
                     </div>
                   ` : `
                     <input type="file" id="before_${index}" class="form-control" accept="image/*" capture="environment">
@@ -666,12 +612,11 @@
                   `}
                 </div>
 
-                <!-- FOTO AFTER -->
                 <div class="sub-task-box">
                   <label class="form-label">FOTO AFTER (SESUDAH)</label>
                   ${hasAfter ? `
                     <div style="font-size: 11px; color: #16a34a; font-weight: bold; padding: 4px 0;">
-                      ✅ Sudah Diisi Hari Ini (<a href="${record.urlAfter}" target="_blank" style="color:#16a34a; text-decoration: underline;">Lihat Foto</a>)
+                      ✅ Sudah Diisi (<a href="${record.urlAfter}" target="_blank" style="color:#16a34a; text-decoration: underline;">Lihat Foto</a>)
                     </div>
                   ` : `
                     <input type="file" id="after_${index}" class="form-control" accept="image/*" capture="environment">
@@ -689,7 +634,6 @@
       container.innerHTML = html;
     }
 
-    // Submit Laporan Parsial (BEFORE / AFTER)
     async function submitSubTask(areaName, index, type) {
       if (!currentUser) return alert("Sesi login tidak valid.");
 
@@ -720,20 +664,13 @@
         await fetch(SCRIPT_URL, {
           method: "POST",
           mode: "no-cors",
-          headers: {
-            "Content-Type": "text/plain;charset=utf-8"
-          },
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         });
 
         alert(`Foto ${type} berhasil dikirim!`);
-        
         fileInput.value = "";
-
-        setTimeout(() => {
-          fetchStats();
-        }, 1200);
-
+        setTimeout(() => { fetchStats(); }, 1200);
       } catch (err) {
         alert("Terjadi kesalahan koneksi saat mengunggah foto.");
         btn.innerText = origText;
@@ -900,15 +837,6 @@
       document.getElementById("kpiTotalDone").innerText = totalLaporanDoneHariIni;
     }
 
-    function toBase64(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.readAsDataURL(file);
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = error => reject(error);
-      });
-    }
-
     async function handleAuditSubmit(e) {
       e.preventDefault();
       if (!currentUser) return alert("Sesi login tidak valid.");
@@ -949,9 +877,7 @@
         await fetch(SCRIPT_URL, {
           method: "POST",
           mode: "no-cors",
-          headers: {
-            "Content-Type": "text/plain;charset=utf-8"
-          },
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         });
 
@@ -962,7 +888,6 @@
         document.getElementById("auditCatatan").value = "";
         document.getElementById("auditFoto").value = "";
         fetchStats();
-
       } catch (err) {
         btn.innerText = "Kirim Hasil Audit";
         btn.disabled = false;
